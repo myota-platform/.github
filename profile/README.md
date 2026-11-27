@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **Development has moved.** As of 2026-11-27 every previous repository in this
+> organization is archived and read-only. All MyOTA development continues in
+> [`myota-platform/myota-new`](https://github.com/myota-platform/myota-new).
+> Open new issues and pull requests there.
+
 # MyOTA
 
 MyOTA is open infrastructure for geographic amateur-radio activation
@@ -13,18 +19,24 @@ and spontaneous activations while remaining complementary to other programmes.
 
 ## Current state
 
-The [current system state](https://github.com/myota-platform/myota-docs/blob/main/docs/architecture/current-state.md) remains the dated source for deployed revisions and live K3s evidence. The existing production and Testing releases are still sourced from the split repositories; this monorepo migration has not changed either deployment.
+As of 2026-11-27 the repository migration is complete. The previous repositories
+in this organization are archived and read-only, and the `myota-test` stack on
+the local K3s cluster — workloads, Fleet registrations, PostgreSQL, JetStream
+and SeaweedFS data, and storage — has been stopped and decommissioned.
 
-The new [myota monorepo](https://github.com/myota-platform/myota) was initialized from the current `main` snapshots of the authoritative application, contract, web, and deployment repositories. Its first quality-gated integration pull request merged into `testing`; PR checks passed on the feature branch. The merge triggered fresh component CI and image workflows on `testing`. Component and deployment test jobs passed, but every image publish currently fails with GHCR `permission_denied: write_package` because the existing packages do not grant Actions write access to `myota`. Track the settings and rerun in [myota #53](https://github.com/myota-platform/myota/issues/53). Do not treat the migration as deployed until images publish, the digest path reconciles in `myota-test`, and source owners/mirrors are verified.
+All development continues in
+[`myota-new`](https://github.com/myota-platform/myota-new), which carries the
+platform's engineering rules in
+[`AGENTS.md`](https://github.com/myota-platform/myota-new/blob/main/AGENTS.md):
+API-first contracts with served Swagger documentation and playground,
+microservices that own their data, pub/sub integration between services,
+externally persisted job state, a monorepo, GitOps deployment to the `myota`
+namespace on the local K3s cluster, and test-driven development.
 
-The open issue backlog is now in `myota`. The 49 source issues were closed as migrated with reciprocal links, and target issues retain their acceptance criteria. The previous service/deployment repositories remain available as transition sources. They must not be archived until the monorepo testing and release flows, source ownership, image publication, and live deployment are verified. GitHub connector access does not currently provide the repository archival or branch-protection administration write operations.
-
-The accepted asynchronous email design, current worker/deployment status,
-privacy boundaries, and operator procedure are recorded in the
-[email delivery architecture and operations guide](https://github.com/myota-platform/myota-docs/blob/main/docs/operations/messaging/email-delivery.md).
-The workstream and component tasks are tracked in
-[myota #58](https://github.com/myota-platform/myota/issues/58); this profile is
-not an issue index.
+The archived repositories stay readable as historical and evidence sources, but
+they are no longer deployment sources. Architecture, decisions, and operational
+evidence for the system as it was before retirement are recorded in the archived
+`myota-docs` repository.
 
 ## Project principles
 
@@ -37,19 +49,17 @@ not an issue index.
 
 ## Repositories
 
-- [myota](https://github.com/myota-platform/myota) — active monorepo for
-  Identity, Programme, Geodata, Activity, Gateway, contracts, deployment,
-  integration tests, and Admin/Participant web applications.
-- [myota-docs](https://github.com/myota-platform/myota-docs) — architecture,
-  decisions, operations, evidence, and work tracking.
+- [myota-new](https://github.com/myota-platform/myota-new) — the active
+  monorepo for all MyOTA services, contracts, web applications, and deployment
+  definitions.
+- [myota-docs](https://github.com/myota-platform/myota-docs) — archived;
+  architecture, decisions, operations, evidence, and work tracking.
 - [.github](https://github.com/myota-platform/.github) — organization
   governance, contribution policy, and shared automation.
-- [myota-contracts](https://github.com/myota-platform/myota-contracts) —
-  transition source; contracts have been copied into the monorepo and remain
-  separate until parity and retirement are verified.
-- Former service, web, Deploy, and Platform repositories are transition
-  sources pending validation and archival. [Operations](https://github.com/myota-platform/myota-operations-service)
-  is already archived and retired.
+- All other repositories — `myota`, `myota-next`, `myota-platform`,
+  `myota-deploy`, `myota-contracts`, `myota-admin-web`, `myota-web`, the four
+  service repositories, and `myota-operations-service` — are archived and
+  read-only.
 
 Read the [project charter](https://github.com/myota-platform/myota-docs/blob/main/docs/governance/project-charter.md)
 and [charter gap analysis](https://github.com/myota-platform/myota-docs/blob/main/docs/governance/charter-gap-analysis.md)
